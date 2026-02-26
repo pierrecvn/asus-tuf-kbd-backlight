@@ -1,0 +1,12 @@
+[Unit]
+Description=ASUS TUF Keyboard Backlight HID Init
+After=asusd.service
+Wants=asusd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/asus-kbd-backlight-init --retry 10 --retry-delay 2
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
